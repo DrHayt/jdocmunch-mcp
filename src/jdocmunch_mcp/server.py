@@ -1703,6 +1703,20 @@ def main(argv: Optional[list] = None):
     # --- serve (default) ---
     subparsers.add_parser("serve", help="Run the MCP server (default)")
 
+    # --- serve-http ---
+    http_parser = subparsers.add_parser(
+        "serve-http",
+        help="Run the MCP server over Streamable HTTP (local-only; requires [http] extra)",
+    )
+    http_parser.add_argument("--host", default="127.0.0.1",
+                             help="Bind host (default: 127.0.0.1, local-only)")
+    http_parser.add_argument("--port", type=int, default=8765,
+                             help="Bind port (default: 8765)")
+    http_parser.add_argument("--path", default="/mcp",
+                             help="Mount path for the MCP endpoint (default: /mcp)")
+    http_parser.add_argument("--json-response", action="store_true",
+                             help="Return JSON responses instead of SSE streams")
+
     # --- init ---
     init_parser = subparsers.add_parser(
         "init",
@@ -1806,6 +1820,26 @@ def main(argv: Optional[list] = None):
     # Default to serve when no subcommand given
     if args.command is None or args.command == "serve":
         asyncio.run(run_server())
+        return
+
+    if args.command == "serve-http":
+        try:
+            from .http_app import run as run_http
+        except ImportError as e:
+            print(f"error: {e}", file=sys.stderr)
+            sys.exit(2)
+        from jdocmunch_mcp import __version__ as _ver
+        print(
+            f"jdocmunch-mcp {_ver} (HTTP) listening on "
+            f"http://{args.host}:{args.port}{args.path}",
+            file=sys.stderr,
+        )
+        run_http(
+            host=args.host,
+            port=args.port,
+            path=args.path,
+            json_response=args.json_response,
+        )
         return
 
     if args.command == "init":

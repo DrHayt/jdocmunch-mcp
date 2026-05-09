@@ -20,6 +20,7 @@ Documentation section indexing for the jMunch suite. Companion to jcodemunch-mcp
 | Subcommand | Purpose |
 |------------|---------|
 | `serve` (default) | Run the MCP server (stdio) |
+| `serve-http` | Run the MCP server over Streamable HTTP (local-only; requires `[http]` extra) |
 | `init` | One-command onboarding: detect clients, write config, install policy, hooks, index |
 | `claude-md` | Print or install the Doc Exploration Policy (`--install global\|project`) |
 | `index-local --path <dir>` | Index a local folder (CLI, no MCP session needed) |

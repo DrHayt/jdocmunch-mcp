@@ -209,6 +209,20 @@ Verify:
 jdocmunch-mcp --help
 ```
 
+### HTTP transport (optional)
+
+Default transport is stdio. For clients that prefer Streamable HTTP, install the
+extra and run `serve-http`:
+
+```bash
+pip install 'jdocmunch-mcp[http]'
+jdocmunch-mcp serve-http --port 8765   # binds 127.0.0.1 by default
+# endpoint: http://127.0.0.1:8765/mcp
+```
+
+Local-only by design. There is no auth, no TLS. If you need remote access,
+terminate TLS and authentication at a reverse proxy in front of it.
+
 ---
 
 ## Configure an MCP client
